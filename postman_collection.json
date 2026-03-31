@@ -1,0 +1,271 @@
+{
+  "info": {
+    "name": "Affiliate Management System",
+    "_postman_id": "d7a4f30f-affiliate-system",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Affiliate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/register-affiliate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "register-affiliate"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Karthik M\",\n  \"email\": \"karthik@example.com\",\n  \"password\": \"Password@123\",\n  \"phone\": \"9876543210\",\n  \"address\": \"Chennai\",\n  \"paymentMethod\": \"upi\",\n  \"upiId\": \"karthik@upi\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Get Affiliates",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/admin/affiliates",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "admin",
+                "affiliates"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve Affiliate",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "http://localhost:5000/api/admin/affiliate/:userId/approve",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "admin",
+                "affiliate",
+                ":userId",
+                "approve"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/admin/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "admin",
+                "dashboard"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Affiliate",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/affiliates/profile",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "affiliates",
+                "profile"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Dashboard",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/affiliates/dashboard",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "affiliates",
+                "dashboard"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/links/create",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "links",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"baseUrl\": \"https://example.com/product/1\",\n  \"subId\": \"instagram_campaign\",\n  \"deepLink\": \"https://example.com/product/1?variant=red\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tracking",
+      "item": [
+        {
+          "name": "Record Click",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/tracking/click",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tracking",
+                "click"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"linkId\": \"<paste_link_id>\",\n  \"affiliateId\": \"<paste_affiliate_id>\",\n  \"subId\": \"campaign1\",\n  \"referrer\": \"https://google.com\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Record Conversion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/tracking/conversion",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "tracking",
+                "conversion"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"affiliateId\": \"<paste_affiliate_id>\",\n  \"clickId\": \"<paste_click_id>\",\n  \"orderId\": \"ORD1001\",\n  \"productId\": \"<paste_product_id>\",\n  \"saleAmount\": 2500\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
